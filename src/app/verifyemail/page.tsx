@@ -51,9 +51,6 @@ export default function VerifyEmailPage() {
              {error && (
                 <div>
                     <h2 className="text-red-700 ">Error</h2>
-                    
-                    
-                    
                 </div>
             )}
 

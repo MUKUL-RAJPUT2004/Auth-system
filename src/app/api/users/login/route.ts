@@ -4,14 +4,15 @@ import { NextRequest, NextResponse } from "next/server";
 import bcryptjs from "bcryptjs";
 import mongoose from "mongoose";
 import jwt from "jsonwebtoken";
+import { log } from "console";
 
 export async function POST(request: NextRequest){
     await connect();
     try {
 
-        const reqBody = request.json();
-        const { username, email, password } = await reqBody;
-        console.log(reqBody);
+        const reqBody = await request.json();
+        const { username, email, password } = reqBody;
+        console.log("Request body:", reqBody);
 
         //check if user exists
         console.log("checking if user exists");
@@ -22,7 +23,8 @@ export async function POST(request: NextRequest){
 
         //check password
         console.log("checking password");
-        
+        console.log("User password:", user.password);
+        console.log("Provided password:", password);
         const passwordMatch = await bcryptjs.compare(password, user.password);
         if (!passwordMatch) {
             return NextResponse.json({ error: "Invalid password" }, { status: 400 });
