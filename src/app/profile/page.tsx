@@ -2,9 +2,8 @@
 import Link from "next/link";
 import axios from "axios";
 import { toast } from "react-hot-toast/headless";
-import router, { useRouter } from "next/navigation"
+import { useRouter } from "next/navigation"
 import React, {useState} from "react";
-import { link } from "fs";
 
 export default function ProfilePage() {
     const router = useRouter();
@@ -15,10 +14,10 @@ export default function ProfilePage() {
             toast.success("Logout successful");
             // Redirect to the login page after successful logout
             router.push('/login')
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error("Logout failed", error);
             // You can handle the error here, e.g., show a toast notification
-            toast.error("Logout failed: " + error.message);
+            toast.error("Logout failed: " + (error instanceof Error ? error.message : String(error)));
             
         }
     }

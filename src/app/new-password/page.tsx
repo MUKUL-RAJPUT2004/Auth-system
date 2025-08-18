@@ -21,12 +21,13 @@ export default function NewPasswordPage() {
         }
 
         try {
-            const response = await axios.post("/api/users/new-password", { token, newPassword });
+            await axios.post("/api/users/new-password", { token, newPassword });
             alert("Password reset successfully! You can now login with your new password.");
             router.push("/login");
-        } catch (error: any) {
-            console.error("Error resetting password:", error.response?.data || error.message);
-            alert(error.response?.data?.error || "Failed to reset password. Please try again.");
+        } catch (error: unknown) {
+            const errorMsg = error instanceof Error ? error.message : "Failed to reset password. Please try again.";
+            console.error("Error resetting password:", errorMsg);
+            alert(errorMsg);
         }
     }
 

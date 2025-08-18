@@ -2,16 +2,14 @@ import {connect} from "@/dbConfig/dbConfig";
 import User from "@/models/userModel.js";
 import { NextRequest, NextResponse } from "next/server";
 import bcryptjs from "bcryptjs";
-import mongoose from "mongoose";
 import jwt from "jsonwebtoken";
-import { log } from "console";
 
 export async function POST(request: NextRequest){
     await connect();
     try {
 
         const reqBody = await request.json();
-        const { username, email, password } = reqBody;
+        const { email, password } = reqBody;
         console.log("Request body:", reqBody);
 
         //check if user exists
@@ -51,9 +49,9 @@ export async function POST(request: NextRequest){
 
         return response;
 
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error("Login error:", error);
-        return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 }); 
+        return NextResponse.json({ error: error instanceof Error ? error.message : "Internal Server Error" }, { status: 500 });
 
     }
 }

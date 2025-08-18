@@ -38,7 +38,7 @@ export async function POST(request: NextRequest){
             success: true
         });
         
-    } catch (error:any) {
-        return NextResponse.json({error: error.message}, {status: 505})
+    } catch (error: unknown) {
+        return NextResponse.json({ error: error instanceof Error ? error.message : "Internal Server Error" }, { status: 500 });
     }
 }

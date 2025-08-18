@@ -36,8 +36,8 @@ export default function LoginPage() {
         router.push("/profile");
         
 
-      } catch (error: any) {
-        console.log("Login failed", error);
+    } catch (error: unknown) {
+        console.log("Login failed", error instanceof Error ? error.message : String(error));
         // toast.error(error.message); //hw
       } finally {
         setLoading(false);

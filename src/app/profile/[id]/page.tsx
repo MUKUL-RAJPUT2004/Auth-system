@@ -1,13 +1,10 @@
 "use client"
 
-import User from "@/models/userModel"
-import {connect} from "@/dbConfig/dbConfig";
 import React, {useState, useEffect} from "react";
 import axios from "axios";
-import { useRouter } from "next/navigation";
 
 export default function UserProfile() {
-    const router = useRouter();
+    // const router = useRouter();
     const [name, setName] = useState('nothing');
     const [email, setEmail] = useState('');
     const [status, setStatus] = useState('');

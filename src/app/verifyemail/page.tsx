@@ -9,17 +9,7 @@ export default function VerifyEmailPage() {
     const [verified, setVerified] = useState(false)
     const [error, setError] = useState(false)
     
-    const verifyUserEmail = async() => {
-        try {
-            await axios.post("/api/users/verifyemail", {token})
-            setVerified(true);
-
-        } catch (error: any) {
-            setError(true)
-            console.log(error.response.data);
-        }
-
-    }
+    // Duplicate function - removed to prevent confusion
 
     useEffect(() => {
         const urlToken = window.location.search.split('=')[1];
@@ -28,6 +18,17 @@ export default function VerifyEmailPage() {
     }, [])
 
     useEffect(() => {
+        const verifyUserEmail = async () => {
+            if (token.length > 0) {
+                try {
+                    await axios.post('/api/users/verifyemail', {token});
+                    setVerified(true);
+                } catch (error: unknown) {
+                    setError(true);
+                    console.log(error instanceof Error ? error.message : String(error));
+                }
+            }
+        };
        if(token.length > 0){
            verifyUserEmail();
        }   

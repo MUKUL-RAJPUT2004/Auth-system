@@ -3,7 +3,7 @@ import Link from "next/link";
 import React, {useEffect} from "react";
 import { useRouter } from "next/navigation";        //latest
 import axios from "axios";   
-import toast from "react-hot-toast";
+// import toast from "react-hot-toast";
 
 
 
@@ -26,8 +26,8 @@ export default function SignUpPage() {
         console.log("Signup success", response.data);
         router.push("/login")
         
-      } catch (error: any) {
-        console.log("Signup failed", error);
+    } catch (error: unknown) {
+        console.log("Signup failed", error instanceof Error ? error.message : String(error));
 
         // toast.error(error.message); //hw
         

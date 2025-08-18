@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { sendEmail } from "@/helpers/pass-mail";
 import User from "@/models/userModel.js";
 import {connect} from "@/dbConfig/dbConfig";

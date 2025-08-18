@@ -3,7 +3,13 @@ import User from '@/models/userModel.js';
 import bcryptjs from 'bcryptjs';
 
 
-export const sendEmail = async({email, emailType, userId}: any) =>{
+interface EmailOptions {
+    email: string;
+    emailType: string;
+    userId: string;
+}
+
+export const sendEmail = async({email, emailType, userId}: EmailOptions) => {
 try {
     const hashedToken = await bcryptjs.hash(userId.toString(), 10)
 
@@ -22,7 +28,7 @@ try {
         )
         }    
 
-         var transport = nodemailer.createTransport({
+        const transport = nodemailer.createTransport({
                 host: "sandbox.smtp.mailtrap.io",
                 port: 2525,
                 auth: {
@@ -45,8 +51,8 @@ try {
         const mailresponse = await transport.sendMail(mailOptions);
         return mailresponse;
 
-} catch (error: any) {
-    throw new Error(error.message)
+    } catch (error: unknown) {
+        throw new Error(error instanceof Error ? error.message : "Email sending failed")
 }
     
 }

@@ -2,7 +2,6 @@ import {connect} from "@/dbConfig/dbConfig";
 import User from "@/models/userModel.js";
 import { NextRequest, NextResponse } from "next/server";
 import bcryptjs from "bcryptjs";
-import mongoose from "mongoose";
 import { sendEmail } from "@/helpers/mailer";
 
 export async function POST(request: NextRequest){
@@ -56,8 +55,8 @@ export async function POST(request: NextRequest){
         })
         
         
-    } catch (error: any) {
+    } catch (error: unknown) {
     console.error("Signup error:", error);
-    return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });
+        return NextResponse.json({ error: error instanceof Error ? error.message : "Internal Server Error" }, { status: 500 });
 }
 }

@@ -15,9 +15,9 @@ export async function GET(){
         });
         return response;
 
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error("Error during logout:", error);
-        return NextResponse.json({ error: error.message }, { status: 404 });
+        return NextResponse.json({ error: error instanceof Error ? error.message : "Internal Server Error" }, { status: 500 });
 
     }
 }
